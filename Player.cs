@@ -7,7 +7,6 @@ public class Player
     public double Y { get; set; }
     public bool Quit { get; private set; }
 
-
     public int Width
     {
         get
@@ -74,6 +73,11 @@ public class Player
         {
             Y = limit.Height - Height - GAP;
         }
+    }
+
+    public bool CollidedWith(Robot other)
+    {
+        return _PlayerBitmap.CircleCollision(X, Y, other.CollisionCircle);
     }
 
     /*Player without Limitation*/

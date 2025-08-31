@@ -1,7 +1,7 @@
 using System;
 using SplashKitSDK;
 
-namespace RobotDodge
+namespace RobotDodge_Proyect
 {
     public class Program
     {
@@ -9,16 +9,14 @@ namespace RobotDodge
         {
 
             Window gameWindow = new Window("My First Game", 600, 600);
-            Player player = new Player(gameWindow);
+            RobotDodge RobotDodge = new RobotDodge(gameWindow);
 
-            while (!gameWindow.CloseRequested && !player.Quit)
+            while (!gameWindow.CloseRequested && !RobotDodge.Quit)
             {
                 SplashKit.ProcessEvents();
-                player.HandleInput();
-                player.StayOnWindow(gameWindow);
-                SplashKit.ClearScreen(Color.White);
-                player.Draw();
-                SplashKit.RefreshScreen(60);
+                RobotDodge.HandleInput();
+                RobotDodge.Update();
+                RobotDodge.Draw();
             }
         }
     }
