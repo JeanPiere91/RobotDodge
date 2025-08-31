@@ -4,7 +4,7 @@ public class RobotDodge
 {
     private Player _Player;
     private Window _GameWindow;
-    private Robot _TestRobot;
+    private List<Robot> _Robots;
 
     public bool Quit
     {
@@ -18,7 +18,7 @@ public class RobotDodge
     {
         _GameWindow = window;
         _Player = new Player(window);
-        _TestRobot = RandomRobot();
+        _Robots = new List<Robot>();
     }
 
     public void HandleInput()
@@ -30,22 +30,48 @@ public class RobotDodge
     public void Draw()
     {
         SplashKit.ClearScreen(Color.White);
-        _TestRobot.Draw();
+        for (int i = 0; i < _Robots.Count; i++)
+        {
+            _Robots[i].Draw();
+        }
         _Player.Draw();
         SplashKit.RefreshScreen(60);
     }
 
     public void Update()
     {
-        if (_Player.CollidedWith(_TestRobot))
+        for (int i = 0; i < _Robots.Count; i++)
         {
-            _TestRobot = RandomRobot();
+            _Robots[i].Update();
         }
+
+        if (SplashKit.Rnd() < 0.1)
+            _Robots.Add(RandomRobot(_Player));
+
+        CheckCollisions();
     }
 
-    public Robot RandomRobot()
+    public Robot RandomRobot(Player player)
     {
-        Robot RamdomRobot = new Robot(_GameWindow);
+        Robot RamdomRobot = new Robot(_GameWindow, player);
         return RamdomRobot;
+    }
+
+    private void CheckCollisions()
+    {
+        List<Robot> newList = new List<Robot>();
+
+        for (int i = 0; i < _Robots.Count; i++)
+        {
+            if (_Player.CollidedWith(_Robots[i]) || _Robots[i].IsOffscreen(_GameWindow))
+            {
+                newList.Add(_Robots[i]);
+            }
+        }
+
+        for (int i = 0; i < newList.Count; i++)
+        {
+            _Robots.Remove(newList[i]);
+        }
     }
 }
