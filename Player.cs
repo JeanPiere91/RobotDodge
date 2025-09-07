@@ -6,6 +6,8 @@ public class Player
     public double X { get; set; }
     public double Y { get; set; }
     public bool Quit { get; private set; }
+    public int Lives { get; set; } = 5;
+    public int Score { get; set; } = 0;
 
     public int Width
     {
